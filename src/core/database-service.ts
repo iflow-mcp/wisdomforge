@@ -45,10 +45,15 @@ export class DatabaseService {
   }
 
   async initialize(): Promise<void> {
-    if (this.dbType === DatabaseType.QDRANT) {
-      await this.initializeQdrant();
-    } else {
-      await this.initializeChroma();
+    try {
+      if (this.dbType === DatabaseType.QDRANT) {
+        await this.initializeQdrant();
+      } else {
+        await this.initializeChroma();
+      }
+    } catch (error) {
+      console.warn('Database initialization failed, running in offline mode:', error);
+      // Continue without database connection - tools will handle gracefully
     }
   }
 
